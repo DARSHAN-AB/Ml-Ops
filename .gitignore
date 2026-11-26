@@ -1,0 +1,9 @@
+# venv files
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+
+# Weights & Biases run data
+wandb/

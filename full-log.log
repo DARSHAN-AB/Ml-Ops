@@ -1,0 +1,535 @@
+venv\Scripts\activate
+(venv) PS D:\7th sem ai&ml\MLOps\cca2> python src/explore_data.py
+============================================================
+AGRICULTURAL CROP YIELD DATASET
+============================================================
+
+1. DATASET SHAPE
+Rows: 19689
+Columns: 10
+
+2. COLUMN NAMES
+['Crop', 'Crop_Year', 'Season', 'State', 'Area', 'Production', 'Annual_Rainfall', 'Fertilizer', 'Pesticide', 'Yield']
+
+3. FIRST 5 ROWS
+           Crop  Crop_Year       Season  State     Area  Production  Annual_Rainfall  Fertilizer  Pesticide        Yield
+0      Arecanut       1997  Whole Year   Assam  73814.0       56708           2051.4  7024878.38   22882.34     0.796087
+1     Arhar/Tur       1997  Kharif       Assam   6637.0        4685           2051.4   631643.29    2057.47     0.710435
+2   Castor seed       1997  Kharif       Assam    796.0          22           2051.4    75755.32     246.76     0.238333
+3      Coconut        1997  Whole Year   Assam  19656.0   126905000           2051.4  1870661.52    6093.36  5238.051739
+4  Cotton(lint)       1997  Kharif       Assam   1739.0         794           2051.4   165500.63     539.09     0.420909
+
+4. DATA TYPES
+Crop                object
+Crop_Year            int64
+Season              object
+State               object
+Area               float64
+Production           int64
+Annual_Rainfall    float64
+Fertilizer         float64
+Pesticide          float64
+Yield              float64
+dtype: object
+
+5. MISSING VALUES
+Crop               0
+Crop_Year          0
+Season             0
+State              0
+Area               0
+Production         0
+Annual_Rainfall    0
+Fertilizer         0
+Pesticide          0
+Yield              0
+dtype: int64
+
+6. DUPLICATE ROWS
+Number of duplicates: 0
+
+7. UNIQUE CROPS
+Number of crops: 55
+['Arecanut' 'Arhar/Tur' 'Castor seed' 'Coconut ' 'Cotton(lint)'
+ 'Dry chillies' 'Gram' 'Jute' 'Linseed' 'Maize' 'Mesta' 'Niger seed'
+ 'Onion' 'Other  Rabi pulses' 'Potato' 'Rapeseed &Mustard' 'Rice'
+ 'Sesamum' 'Small millets' 'Sugarcane' 'Sweet potato' 'Tapioca' 'Tobacco'
+ 'Turmeric' 'Wheat' 'Bajra' 'Black pepper' 'Cardamom' 'Coriander' 'Garlic'
+ 'Ginger' 'Groundnut' 'Horse-gram' 'Jowar' 'Ragi' 'Cashewnut' 'Banana'
+ 'Soyabean' 'Barley' 'Khesari' 'Masoor' 'Moong(Green Gram)'
+ 'Other Kharif pulses' 'Safflower' 'Sannhamp' 'Sunflower' 'Urad'
+ 'Peas & beans (Pulses)' 'other oilseeds' 'Other Cereals' 'Cowpea(Lobia)'
+ 'Oilseeds total' 'Guar seed' 'Other Summer Pulses' 'Moth']
+
+8. UNIQUE SEASONS
+Number of seasons: 6
+['Whole Year ' 'Kharif     ' 'Rabi       ' 'Autumn     ' 'Summer     '
+ 'Winter     ']
+
+9. UNIQUE STATES
+Number of states: 30
+['Assam' 'Karnataka' 'Kerala' 'Meghalaya' 'West Bengal' 'Puducherry' 'Goa'
+ 'Andhra Pradesh' 'Tamil Nadu' 'Odisha' 'Bihar' 'Gujarat' 'Madhya Pradesh'
+ 'Maharashtra' 'Mizoram' 'Punjab' 'Uttar Pradesh' 'Haryana'
+ 'Himachal Pradesh' 'Tripura' 'Nagaland' 'Chhattisgarh' 'Uttarakhand'
+ 'Jharkhand' 'Delhi' 'Manipur' 'Jammu and Kashmir' 'Telangana'
+ 'Arunachal Pradesh' 'Sikkim']
+
+10. YEAR RANGE
+Minimum year: 1997
+Maximum year: 2020
+
+11. NUMERICAL STATISTICS
+          Crop_Year          Area    Production  Annual_Rainfall    Fertilizer     Pesticide         Yield
+count  19689.000000  1.968900e+04  1.968900e+04     19689.000000  1.968900e+04  1.968900e+04  19689.000000
+mean    2009.127584  1.799266e+05  1.643594e+07      1437.755177  2.410331e+07  4.884835e+04     79.954009
+std        6.498099  7.328287e+05  2.630568e+08       816.909589  9.494600e+07  2.132874e+05    878.306193
+min     1997.000000  5.000000e-01  0.000000e+00       301.300000  5.417000e+01  9.000000e-02      0.000000
+25%     2004.000000  1.390000e+03  1.393000e+03       940.700000  1.880146e+05  3.567000e+02      0.600000
+50%     2010.000000  9.317000e+03  1.380400e+04      1247.600000  1.234957e+06  2.421900e+03      1.030000
+75%     2015.000000  7.511200e+04  1.227180e+05      1643.700000  1.000385e+07  2.004170e+04      2.388889
+max     2020.000000  5.080810e+07  6.326000e+09      6552.700000  4.835407e+09  1.575051e+07  21105.000000
+
+12. YIELD STATISTICS
+count    19689.000000
+mean        79.954009
+std        878.306193
+min          0.000000
+25%          0.600000
+50%          1.030000
+75%          2.388889
+max      21105.000000
+Name: Yield, dtype: float64
+
+============================================================
+DATA EXPLORATION COMPLETED
+============================================================
+(venv) PS D:\7th sem ai&ml\MLOps\cca2> pip install scikit-learn
+Collecting scikit-learn
+  Downloading scikit_learn-1.7.2-cp310-cp310-win_amd64.whl (8.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.9/8.9 MB 4.7 MB/s eta 0:00:00
+Collecting joblib>=1.2.0
+  Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 306.1/306.1 kB 9.2 MB/s eta 0:00:00
+Collecting scipy>=1.8.0
+  Downloading scipy-1.15.3-cp310-cp310-win_amd64.whl (41.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 41.3/41.3 MB 7.3 MB/s eta 0:00:00
+Requirement already satisfied: numpy>=1.22.0 in d:\7th sem ai&ml\mlops\cca2\venv\lib\site-packages (from scikit-learn) (2.2.6)
+Collecting threadpoolctl>=3.1.0
+  Downloading threadpoolctl-3.7.0-py3-none-any.whl (26 kB)
+Collecting cloudpickle>=3.0
+  Downloading cloudpickle-3.1.2-py3-none-any.whl (22 kB)
+Installing collected packages: threadpoolctl, scipy, cloudpickle, joblib, scikit-learn
+Successfully installed cloudpickle-3.1.2 joblib-1.6.0 scikit-learn-1.7.2 scipy-1.15.3 threadpoolctl-3.7.0
+
+[notice] A new release of pip is available: 23.0.1 -> 26.2.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+(venv) PS D:\7th sem ai&ml\MLOps\cca2> python src/preprocess_data.py
+============================================================
+DATA PREPROCESSING
+============================================================
+
+Original shape: (19689, 10)
+
+Cleaned columns:
+['Crop', 'Crop_Year', 'Season', 'State', 'Area', 'Production', 'Annual_Rainfall', 'Fertilizer', 'Pesticide', 'Yield']
+
+Missing values:
+Crop               0
+Crop_Year          0
+Season             0
+State              0
+Area               0
+Production         0
+Annual_Rainfall    0
+Fertilizer         0
+Pesticide          0
+Yield              0
+dtype: int64
+
+Duplicate rows found: 0
+Shape after duplicate removal: (19689, 10)
+
+Removed column: Production
+
+Feature columns:
+['Crop', 'Crop_Year', 'Season', 'State', 'Area', 'Annual_Rainfall', 'Fertilizer', 'Pesticide']
+
+Target column:
+Yield
+
+Shape after one-hot encoding: (19689, 93)
+
+Training samples: 15751
+Testing samples: 3938
+
+Processed datasets saved successfully.
+
+============================================================
+PREPROCESSING COMPLETED
+============================================================
+(venv) PS D:\7th sem ai&ml\MLOps\cca2> pip install joblib
+Requirement already satisfied: joblib in d:\7th sem ai&ml\mlops\cca2\venv\lib\site-packages (1.6.0)
+Requirement already satisfied: cloudpickle>=3.0 in d:\7th sem ai&ml\mlops\cca2\venv\lib\site-packages (from joblib) (3.1.2)
+
+[notice] A new release of pip is available: 23.0.1 -> 26.2.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+(venv) PS D:\7th sem ai&ml\MLOps\cca2> python src/train_model.py
+============================================================
+AGRICULTURAL YIELD MODEL TRAINING
+============================================================
+
+Training data shape: (15751, 93)
+Testing data shape: (3938, 93)
+
+------------------------------------------------------------
+TRAINING: Linear Regression
+------------------------------------------------------------
+MAE  : 63.8846
+RMSE : 389.6808
+R²   : 0.8105
+
+------------------------------------------------------------
+TRAINING: Random Forest Regressor
+------------------------------------------------------------
+MAE  : 9.5570
+RMSE : 126.1867
+R²   : 0.9801
+
+============================================================
+MODEL COMPARISON
+============================================================
+
+Model                             MAE        RMSE          R²
+-------------------------------------------------------------
+Linear Regression             63.8846    389.6808      0.8105
+Random Forest                  9.5570    126.1867      0.9801
+
+Best model: Random Forest
+Best R²: 0.9801
+
+Best model saved to:
+models/agricultural_yield_model.pkl
+
+============================================================
+MODEL TRAINING COMPLETED
+============================================================
+(venv) PS D:\7th sem ai&ml\MLOps\cca2> pip install wandb
+Collecting wandb
+  Downloading wandb-0.30.0-py3-none-win_amd64.whl (24.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 24.1/24.1 MB 17.2 MB/s eta 0:00:00
+Collecting opentelemetry-api>=1.43.0
+  Downloading opentelemetry_api-1.44.0-py3-none-any.whl (60 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.0/60.0 kB ? eta 0:00:00
+Collecting click>=8.2.0
+  Downloading click-8.5.0-py3-none-any.whl (125 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 125.3/125.3 kB 3.7 MB/s eta 0:00:00
+Collecting requests<3,>=2.0.0
+  Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 3.9 MB/s eta 0:00:00
+Collecting typing-extensions<5,>=4.8
+  Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 2.4 MB/s eta 0:00:00
+Collecting opentelemetry-sdk>=1.43.0
+  Downloading opentelemetry_sdk-1.44.0-py3-none-any.whl (137 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 137.2/137.2 kB 8.5 MB/s eta 0:00:00
+Collecting opentelemetry-exporter-otlp-proto-http>=1.43.0
+  Downloading opentelemetry_exporter_otlp_proto_http-1.44.0-py3-none-any.whl (21 kB)
+Collecting xxhash>=3.0.0
+  Downloading xxhash-4.0.1-cp310-cp310-win_amd64.whl (37 kB)
+Collecting platformdirs
+  Downloading platformdirs-4.11.12-py3-none-any.whl (24 kB)
+Requirement already satisfied: packaging in d:\7th sem ai&ml\mlops\cca2\venv\lib\site-packages (from wandb) (26.3)
+Collecting protobuf!=5.28.0,!=5.29.0,<8,>=5
+  Downloading protobuf-7.36.2-cp310-abi3-win_amd64.whl (456 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 456.5/456.5 kB 9.5 MB/s eta 0:00:00
+Collecting pydantic<3,>=2.6
+  Downloading pydantic-2.13.5-py3-none-any.whl (472 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 472.6/472.6 kB 14.9 MB/s eta 0:00:00
+Collecting pyyaml
+  Downloading pyyaml-6.0.3-cp310-cp310-win_amd64.whl (158 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 158.6/158.6 kB 9.9 MB/s eta 0:00:00
+Collecting opentelemetry-exporter-otlp-proto-common==1.44.0
+  Downloading opentelemetry_exporter_otlp_proto_common-1.44.0-py3-none-any.whl (17 kB)
+Collecting opentelemetry-proto==1.44.0
+  Downloading opentelemetry_proto-1.44.0-py3-none-any.whl (72 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.5/72.5 kB ? eta 0:00:00
+Collecting googleapis-common-protos~=1.52
+  Downloading googleapis_common_protos-1.75.3-py3-none-any.whl (306 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 307.0/307.0 kB 18.5 MB/s eta 0:00:00
+Collecting opentelemetry-semantic-conventions==0.65b0
+  Downloading opentelemetry_semantic_conventions-0.65b0-py3-none-any.whl (204 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 204.6/204.6 kB ? eta 0:00:00
+Collecting pydantic-core==2.46.5
+  Downloading pydantic_core-2.46.5-cp310-cp310-win_amd64.whl (2.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 18.6 MB/s eta 0:00:00
+Collecting typing-inspection>=0.4.2
+  Downloading typing_inspection-0.4.4-py3-none-any.whl (14 kB)
+Collecting annotated-types>=0.6.0
+  Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Collecting urllib3<3,>=1.26
+  Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB ? eta 0:00:00
+Collecting certifi>=2023.5.7
+  Downloading certifi-2026.7.22-py3-none-any.whl (136 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 137.0/137.0 kB 7.9 MB/s eta 0:00:00
+Collecting idna<4,>=2.5
+  Downloading idna-3.20-py3-none-any.whl (69 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 3.7 MB/s eta 0:00:00
+Collecting charset_normalizer<4,>=2
+  Downloading charset_normalizer-3.5.1-cp310-cp310-win_amd64.whl (206 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 206.0/206.0 kB 6.3 MB/s eta 0:00:00
+Installing collected packages: xxhash, urllib3, typing-extensions, pyyaml, protobuf, platformdirs, idna, click, charset_normalizer, certifi, annotated-types, typing-inspection, requests, pydantic-core, opentelemetry-proto, opentelemetry-api, googleapis-common-protos, pydantic, opentelemetry-semantic-conventions, opentelemetry-exporter-otlp-proto-common, opentelemetry-sdk, opentelemetry-exporter-otlp-proto-http, wandb
+Successfully installed annotated-types-0.8.0 certifi-2026.7.22 charset_normalizer-3.5.1 click-8.5.0 googleapis-common-protos-1.75.3 idna-3.20 opentelemetry-api-1.44.0 opentelemetry-exporter-otlp-proto-common-1.44.0 opentelemetry-exporter-otlp-proto-http-1.44.0 opentelemetry-proto-1.44.0 opentelemetry-sdk-1.44.0 opentelemetry-semantic-conventions-0.65b0 platformdirs-4.11.12 protobuf-7.36.2 pydantic-2.13.5 pydantic-core-2.46.5 pyyaml-6.0.3 requests-2.34.2 typing-extensions-4.16.0 typing-inspection-0.4.4 urllib3-2.8.0 wandb-0.30.0 xxhash-4.0.1
+
+[notice] A new release of pip is available: 23.0.1 -> 26.2.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+(venv) PS D:\7th sem ai&ml\MLOps\cca2> wandb --version
+wandb, version 0.30.0
+(venv) PS D:\7th sem ai&ml\MLOps\cca2> wandb login
+wandb: Logging into https://api.wandb.ai. (Learn how to deploy a W&B server locally: https://wandb.me/wandb-server)
+wandb: Create a new API key at: https://wandb.ai/authorize?ref=models
+wandb: Store your API key securely and do not share it.
+wandb: Paste your API key and hit enter: 
+wandb: ERROR Invalid API key: Failed to authenticate with https://api.wandb.ai: invalid credentials: the server did not recognize an account for the configured credentials
+wandb: Logging into https://api.wandb.ai. (Learn how to deploy a W&B server locally: https://wandb.me/wandb-server)
+wandb: Create a new API key at: https://wandb.ai/authorize?ref=models
+wandb: Store your API key securely and do not share it.
+wandb: Paste your API key and hit enter: 
+wandb: No netrc file found, creating one.
+wandb: Appending key for api.wandb.ai to your netrc file: C:\Users\darshan\_netrc
+wandb: Currently logged in as: darshandarshu20062006 (darshandarshu20062006-bms-institute-of-technology) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+(venv) PS D:\7th sem ai&ml\MLOps\cca2> python src/train_with_wandb.py
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from C:\Users\darshan\_netrc.
+wandb: Currently logged in as: darshandarshu20062006 (darshandarshu20062006-bms-institute-of-technology) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.30.0
+wandb: Run data is saved locally in D:\7th sem ai&ml\MLOps\cca2\wandb\run-20260923_195158-znh3c32e
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run random-forest-baseline
+wandb:  View project at https://wandb.ai/darshandarshu20062006-bms-institute-of-technology/agricultural-yield-prediction
+wandb:  View run at https://wandb.ai/darshandarshu20062006-bms-institute-of-technology/agricultural-yield-prediction/runs/znh3c32e
+
+============================================================
+W&B EXPERIMENT RESULTS
+============================================================
+MAE  : 9.5570
+RMSE : 126.1867
+R²   : 0.9801
+wandb: 
+wandb: Run history:
+wandb:  MAE ▁
+wandb:   R2 ▁
+wandb: RMSE ▁
+wandb: 
+wandb: Run summary:
+wandb:  MAE 9.557
+wandb:   R2 0.98013
+wandb: RMSE 126.18675
+wandb: 
+wandb:  View run random-forest-baseline at: https://wandb.ai/darshandarshu20062006-bms-institute-of-technology/agricultural-yield-prediction/runs/znh3c32e
+wandb:  View project at: https://wandb.ai/darshandarshu20062006-bms-institute-of-technology/agricultural-yield-prediction
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: .\wandb\run-20260923_195158-znh3c32e\logs
+
+W&B run completed successfully.
+(venv) PS D:\7th sem ai&ml\MLOps\cca2> python src/train_with_wandb.py
+
+============================================================
+RUNNING: rf-experiment-1
+============================================================
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from C:\Users\darshan\_netrc.
+wandb: Currently logged in as: darshandarshu20062006 (darshandarshu20062006-bms-institute-of-technology) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: Tracking run with wandb version 0.30.0
+wandb: Run data is saved locally in D:\7th sem ai&ml\MLOps\cca2\wandb\run-20260923_195731-up2qth10
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run rf-experiment-1
+wandb:  View project at https://wandb.ai/darshandarshu20062006-bms-institute-of-technology/agricultural-yield-prediction
+wandb:  View run at https://wandb.ai/darshandarshu20062006-bms-institute-of-technology/agricultural-yield-prediction/runs/up2qth10
+n_estimators: 100
+max_depth:    10
+MAE:          10.3542
+RMSE:         126.5670
+R²:           0.9800
+wandb: 
+wandb: Run history:
+wandb:  MAE ▁
+wandb:   R2 ▁
+wandb: RMSE ▁
+wandb: 
+wandb: Run summary:
+wandb:  MAE 10.35415
+wandb:   R2 0.98001
+wandb: RMSE 126.56704
+wandb: 
+wandb:  View run rf-experiment-1 at: https://wandb.ai/darshandarshu20062006-bms-institute-of-technology/agricultural-yield-prediction/runs/up2qth10
+wandb:  View project at: https://wandb.ai/darshandarshu20062006-bms-institute-of-technology/agricultural-yield-prediction
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: .\wandb\run-20260923_195731-up2qth10\logs
+
+============================================================
+RUNNING: rf-experiment-2
+============================================================
+wandb: Tracking run with wandb version 0.30.0
+wandb: Run data is saved locally in D:\7th sem ai&ml\MLOps\cca2\wandb\run-20260923_195739-vgj9xn9a
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run rf-experiment-2
+wandb:  View project at https://wandb.ai/darshandarshu20062006-bms-institute-of-technology/agricultural-yield-prediction
+wandb:  View run at https://wandb.ai/darshandarshu20062006-bms-institute-of-technology/agricultural-yield-prediction/runs/vgj9xn9a
+n_estimators: 200
+max_depth:    15
+MAE:          9.7281
+RMSE:         126.0573
+R²:           0.9802
+wandb: 
+wandb: Run history:
+wandb:  MAE ▁
+wandb:   R2 ▁
+wandb: RMSE ▁
+wandb: 
+wandb: Run summary:
+wandb:  MAE 9.72806
+wandb:   R2 0.98017
+wandb: RMSE 126.05729
+wandb: 
+wandb:  View run rf-experiment-2 at: https://wandb.ai/darshandarshu20062006-bms-institute-of-technology/agricultural-yield-prediction/runs/vgj9xn9a
+wandb:  View project at: https://wandb.ai/darshandarshu20062006-bms-institute-of-technology/agricultural-yield-prediction
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: .\wandb\run-20260923_195739-vgj9xn9a\logs
+
+============================================================
+RUNNING: rf-experiment-3
+============================================================
+wandb: Tracking run with wandb version 0.30.0
+wandb: Run data is saved locally in D:\7th sem ai&ml\MLOps\cca2\wandb\run-20260923_195747-lcnw5g8o
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run rf-experiment-3
+wandb:  View project at https://wandb.ai/darshandarshu20062006-bms-institute-of-technology/agricultural-yield-prediction
+wandb:  View run at https://wandb.ai/darshandarshu20062006-bms-institute-of-technology/agricultural-yield-prediction/runs/lcnw5g8o
+n_estimators: 300
+max_depth:    20
+MAE:          9.7730
+RMSE:         128.2881
+R²:           0.9795
+wandb: 
+wandb: Run history:
+wandb:  MAE ▁
+wandb:   R2 ▁
+wandb: RMSE ▁
+wandb: 
+wandb: Run summary:
+wandb:  MAE 9.773
+wandb:   R2 0.97946
+wandb: RMSE 128.28806
+wandb: 
+wandb:  View run rf-experiment-3 at: https://wandb.ai/darshandarshu20062006-bms-institute-of-technology/agricultural-yield-prediction/runs/lcnw5g8o
+wandb:  View project at: https://wandb.ai/darshandarshu20062006-bms-institute-of-technology/agricultural-yield-prediction
+wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: .\wandb\run-20260923_195747-lcnw5g8o\logs
+
+============================================================
+ALL W&B EXPERIMENTS COMPLETED
+============================================================
+(venv) PS D:\7th sem ai&ml\MLOps\cca2> python src/save_final_model.py
+============================================================
+FINAL MODEL TRAINING
+============================================================
+
+Training data: (15751, 93)
+Target data: (15751,)
+
+Training final Random Forest...
+Training completed.
+
+Model configuration:
+Algorithm: Random Forest Regressor
+n_estimators: 200
+max_depth: 15
+random_state: 42
+
+Number of features: 93
+
+Saved files:
+models/agricultural_yield_model.pkl
+models/feature_names.pkl
+
+============================================================
+FINAL MODEL SAVED SUCCESSFULLY
+============================================================
+(venv) PS D:\7th sem ai&ml\MLOps\cca2> pip install fastapi uvicorn
+Collecting fastapi
+  Downloading fastapi-0.141.1-py3-none-any.whl (131 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 132.0/132.0 kB 1.3 MB/s eta 0:00:00
+Collecting uvicorn
+  Downloading uvicorn-0.53.0-py3-none-any.whl (87 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 87.1/87.1 kB 5.1 MB/s eta 0:00:00
+Collecting annotated-doc>=0.0.2
+  Downloading annotated_doc-0.0.5-py3-none-any.whl (5.3 kB)
+Collecting starlette>=0.46.0
+  Downloading starlette-1.7.0-py3-none-any.whl (78 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.0/79.0 kB 4.6 MB/s eta 0:00:00
+Requirement already satisfied: typing-inspection>=0.4.2 in d:\7th sem ai&ml\mlops\cca2\venv\lib\site-packages (from fastapi) (0.4.4)
+Requirement already satisfied: typing-extensions>=4.8.0 in d:\7th sem ai&ml\mlops\cca2\venv\lib\site-packages (from fastapi) (4.16.0)
+Requirement already satisfied: pydantic>=2.9.0 in d:\7th sem ai&ml\mlops\cca2\venv\lib\site-packages (from fastapi) (2.13.5)
+Requirement already satisfied: click>=7.0 in d:\7th sem ai&ml\mlops\cca2\venv\lib\site-packages (from uvicorn) (8.5.0)
+Collecting h11>=0.8
+  Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+Requirement already satisfied: annotated-types>=0.6.0 in d:\7th sem ai&ml\mlops\cca2\venv\lib\site-packages (from pydantic>=2.9.0->fastapi) (0.8.0)
+Requirement already satisfied: pydantic-core==2.46.5 in d:\7th sem ai&ml\mlops\cca2\venv\lib\site-packages (from pydantic>=2.9.0->fastapi) (2.46.5)
+Collecting anyio<5,>=4.0.0
+  Downloading anyio-4.15.1-py3-none-any.whl (132 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 132.1/132.1 kB 8.1 MB/s eta 0:00:00
+Requirement already satisfied: idna>=2.8 in d:\7th sem ai&ml\mlops\cca2\venv\lib\site-packages (from anyio<5,>=4.0.0->starlette>=0.46.0->fastapi) (3.20)
+Collecting exceptiongroup>=1.0.2
+  Using cached exceptiongroup-1.3.1-py3-none-any.whl (16 kB)
+Installing collected packages: h11, exceptiongroup, annotated-doc, uvicorn, anyio, starlette, fastapi
+Successfully installed annotated-doc-0.0.5 anyio-4.15.1 exceptiongroup-1.3.1 fastapi-0.141.1 h11-0.16.0 starlette-1.7.0 uvicorn-0.53.0
+
+[notice] A new release of pip is available: 23.0.1 -> 26.2.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+(venv) PS D:\7th sem ai&ml\MLOps\cca2> pip show fastapi
+Name: fastapi
+Version: 0.141.1
+Summary: FastAPI framework, high performance, easy to learn, fast to code, ready for production
+Home-page: 
+Author: 
+Author-email: =?utf-8?q?Sebasti=C3=A1n_Ram=C3=ADrez?= <tiangolo@gmail.com>
+License: 
+Location: d:\7th sem ai&ml\mlops\cca2\venv\lib\site-packages
+Requires: annotated-doc, pydantic, starlette, typing-extensions, typing-inspection
+Required-by: 
+(venv) PS D:\7th sem ai&ml\MLOps\cca2> uvicorn src.api:app --reload
+INFO:     Will watch for changes in these directories: ['D:\\7th sem ai&ml\\MLOps\\cca2']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [24660] using StatReload
+INFO:     Started server process [20104]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:56498 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56498 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63927 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63927 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63882 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50072 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55053 - "POST /predict HTTP/1.1" 200 OK
+WARNING:  StatReload detected changes in 'src\api.py'. Reloading...
+ INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [20104]
+INFO:     Started server process [33284]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'src\api.py'. Reloading...
+ INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [33284]
+INFO:     Started server process [20852]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [20852]
+INFO:     Stopping reloader process [24660]
+(venv) PS D:\7th sem ai&ml\MLOps\cca2>  
